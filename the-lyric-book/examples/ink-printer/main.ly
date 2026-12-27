@@ -8,6 +8,7 @@ class Printer {
 func record(printer: Printer?, n: i64) {
     match printer {
         null => { println("no printer") }
+        // Only a real printer gets this far.
         p => { p!.write(n) }
     }
 }

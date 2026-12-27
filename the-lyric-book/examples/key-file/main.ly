@@ -6,6 +6,7 @@ func save(const path: [u8], digit: u8) -> Status {
     if digit > 9 { return Status.error(StatusCode.OutOfRange, "not a digit") }
     let file = std.io.create_file(path)?
     let progress = file.write_all([digit])
+    // Close even if the write failed. Report that error first.
     let closed = file.close()
     progress.status?
     assert(progress.written == 1)
@@ -18,6 +19,7 @@ func read_digit(file: std.io.File) -> Result<Memory> {
         return Status.error(StatusCode.DataLoss, "missing or bad digit")
     }
     let digit = buf[0]
+    // The file must contain exactly one byte.
     if file.read(buf)? != 0 {
         return Status.error(StatusCode.DataLoss, "extra byte")
     }

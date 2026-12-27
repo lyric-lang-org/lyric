@@ -9,6 +9,7 @@ func display(item: i64 | bool) {
 }
 
 func main() {
+    // Zero and false select different arms.
     display(0i64)
     display(false)
 }

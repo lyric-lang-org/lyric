@@ -23,6 +23,7 @@ struct Reader {
 func field(input: Reader, stop: u8) -> gen u8 {
     while input.more() {
         let b = input.read()
+        // Consume the separator without yielding it.
         if b == stop { return }
         yield b
         println(f"resumed after {b}")
@@ -32,6 +33,7 @@ func field(input: Reader, stop: u8) -> gen u8 {
 func bad(input: Reader) -> bool {
     for digit in field(input, start()) {
         println(f"inspect {digit}")
+        // Leave the rest of this field unread.
         if digit > 9 { return true }
     }
     println("end of field")

@@ -9,6 +9,7 @@ class Net {
 
     func time(self) -> bool {
         if self.visit is Done { return true }
+        // A second visit on this path closes a loop.
         if self.visit is Active {
             println(f"loop at {self.name.get_name()}")
             return false
@@ -37,6 +38,7 @@ class Circuit {
             }
         }
         if !ready { return }
+        // Time the requested path first, then check disconnected nets.
         if !target.time() { return }
         for n in self.nets() {
             if !n.time() { return }
@@ -46,6 +48,7 @@ class Circuit {
 }
 
 func Circuit.report(self, name: Sym) {
+    // A failed scan can leave active marks. Clear those too.
     self.scan(self.nets.get(name)!)
     for n in self.nets() { n.clear() }
 }

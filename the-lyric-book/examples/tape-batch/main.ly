@@ -18,6 +18,7 @@ func collect(const wire: [u8]) -> [[u8]] {
     for b in wire {
         if b == 255 {
             reverse(line)
+            // Hand this buffer to rows, even for an empty line.
             rows.push(replace(line, []))
         } else {
             line.push('0' + b)

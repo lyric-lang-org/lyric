@@ -13,6 +13,7 @@ func main() {
     let word = Word.Text(line)
     line[0] = '#'
     match word {
+        // The guard edits its own copy of the text.
         Text(b) if decline(b) => { println("accepted") }
         Text(b) => { println(b) }
         End => {}

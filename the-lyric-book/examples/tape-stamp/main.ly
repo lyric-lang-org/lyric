@@ -10,6 +10,7 @@ func main() {
     let card = copy MASTER
     let first = card[0]
     let view = card
+    // Save the unmarked card before stamping through view.
     let audit = copy card
     stamp(view)
     println(first)

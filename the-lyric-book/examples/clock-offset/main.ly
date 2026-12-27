@@ -2,6 +2,7 @@ package clockwork
 
 func adjust(ticks: u32, correction: i32) {
     println(correction < ticks)
+    // A signed 64-bit sum has room for either extreme.
     println(ticks + (correction as i64))
 }
 

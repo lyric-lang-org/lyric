@@ -2,6 +2,7 @@ package digits
 
 func dotted(n: u64) {
     if n >= 10 {
+        // Each return prints one more digit.
         dotted(n / 10)
         print(".")
     }

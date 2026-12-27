@@ -6,7 +6,7 @@ class Team {
 }
 
 func fold(t: Team) { t.destroy() }
-
+// The compiler sees that fold may destroy a Team.
 func main() {
     let red = Team(1)
     let blue = Team(2)

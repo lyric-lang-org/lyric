@@ -4,7 +4,7 @@ func finish(bytes: [u8]) -> u8 {
     bytes.push(10u8)
     return 10u8
 }
-
+// finish may move the bytes already promised to C.
 ffi func check(bytes: [u8]) -> bool {
     return block_has(bytes, finish(bytes)) != 0
 }

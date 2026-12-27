@@ -6,6 +6,7 @@ class Net {
         let gate = self.driver.child!
         for pin in gate.inputs() {
             let source = pin.net.parent!
+            // On a tie, follow the first input that sets the delay.
             if source.arrival + gate.delay == self.arrival {
                 source.path()
                 print(" -> ")

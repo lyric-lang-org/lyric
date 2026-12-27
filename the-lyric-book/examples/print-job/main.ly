@@ -10,6 +10,7 @@ func print_line(text: [u8]) {
 }
 
 nosuspend func submit(const text: [u8]) {
+    // Format now. Only the printing runs later.
     spawn print_line(format(number: 7, text: text))
 }
 

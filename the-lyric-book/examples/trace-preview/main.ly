@@ -1,5 +1,6 @@
 func preview<T>(const value: T) {
     matchtype<U> value {
+        // Match text before the general array case.
         [u8] => { println(value) }
         [U] => { println(f"{len(value)} entries") }
         _ => { println(value) }

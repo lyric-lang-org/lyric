@@ -12,6 +12,7 @@ func quotient(n: i64, d: i64) -> Result<i64> {
 }
 
 func apply(var acc: i64, const divisors: [i64]) -> Status {
+    // Leave acc alone until every division succeeds.
     var n = acc
     for d in divisors { n = quotient(n, d)? }
     acc = n

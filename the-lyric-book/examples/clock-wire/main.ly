@@ -7,6 +7,7 @@ func read_clock(high: u8, low: u8) {
         println("no reading")
         return
     }
+    // Strip the validity bit before joining the two bytes.
     let top = high & 127
     let ticks = ((top as u16) << 8) | low
     println(f"{high:08b} {low:08b}: {ticks}")

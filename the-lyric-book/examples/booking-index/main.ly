@@ -24,6 +24,7 @@ func main() {
     let a = club.players.try_insert(east, east.code)
     let b = club.players.try_insert(west, west.code)
     assert(a && b)
+    // Editing this copy cannot rename the indexed player.
     let spelling = east.code.get_name()
     spelling[0] = 'X'
     let p = club.players.get(`E17`)!
@@ -39,6 +40,7 @@ func main() {
     println(added)
     assert(extra.league.parent == null)
     assert(club.players.get(`E17`) == east)
+    // The club never took ownership of the duplicate.
     extra.destroy()
     club.destroy()
 }

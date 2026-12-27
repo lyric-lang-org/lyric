@@ -16,6 +16,7 @@ func lower<T: Comparable>(a: [T], key: T) -> u64 {
     var hi = len(a)
     while lo < hi {
         let m = lo + (hi - lo) / 2u64
+        // On a tie, keep looking for an earlier match.
         if a[m].less(key) { lo = m + 1u64 } else { hi = m }
     }
     return lo

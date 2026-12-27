@@ -9,6 +9,7 @@ extern "C" func block_fold(bytes: ref [u8]) -> Counts
 
 ffi func normalize(var bytes: [u8]) -> u64 {
     let counts = block_fold(ref bytes)
+    // C compacts the bytes. Only Lyric changes the length.
     bytes.truncate(counts.used)
     return counts.ends
 }

@@ -10,6 +10,7 @@ func display(const wire: [u8]) {
                 print(line[i])
             }
             println("")
+            // Keep the buffer for the next line.
             line.truncate(0)
         } else {
             line.push(b)

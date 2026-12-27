@@ -24,6 +24,7 @@ struct Token {
             Mark(c) => { println(f"mark {c}") }
             Large => {
                 print("too big: ")
+                // The span still names the original digits.
                 var i = s.at
                 while i < s.past { print([line[i]]); i += 1 }
                 println("")

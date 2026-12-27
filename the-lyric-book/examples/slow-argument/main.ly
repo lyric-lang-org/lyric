@@ -8,7 +8,7 @@ func print_line(text: [u8]) {
     println("printer ready")
     println(text)
 }
-
+// format can suspend the caller before the printer is queued.
 nosuspend func submit(const text: [u8]) {
     spawn print_line(format(number: 7, text: text))
 }

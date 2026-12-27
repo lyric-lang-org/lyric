@@ -1,7 +1,7 @@
 package ink
 
 enum Cell { Unset; Set(value: i64) }
-
+// Which arm would handle a negative value?
 func show(cell: Cell) {
     match cell {
         Unset => { println("unset") }

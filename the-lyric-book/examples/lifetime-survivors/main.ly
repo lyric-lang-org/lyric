@@ -21,6 +21,7 @@ func main() {
     let blue = Team(club, 2)
     assert(red != blue)
     {
+        // We need blue across the call, not the old list head.
         preserve blue
         fold(red)
         if club.teams.first != null {

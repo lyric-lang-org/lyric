@@ -11,5 +11,6 @@ func see(n: i32, const row: [i32], var cell: i32, delta: i32) {
 }
 func main() {
     var a = [3]
+    // Only the first argument saves the old value.
     see(a[0], a, a[0], revise(a[0]))
 }

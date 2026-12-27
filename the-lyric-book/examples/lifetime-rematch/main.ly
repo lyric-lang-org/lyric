@@ -8,6 +8,7 @@ class Team {
 
 func main() {
     let blue = Team()
+    // Keep the submitted score even if the team corrects it.
     let submitted = copy blue.games[0]
     blue.play()
     blue.games[0][0] = 12

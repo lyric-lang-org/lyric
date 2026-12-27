@@ -9,7 +9,7 @@ class Registration {
 relation relations.DoublyLinkedList<Team:roster, Registration:team> owns
 
 func cancel(r: Registration) { r.destroy() }
-
+// The iterator needs the current entry to find the next.
 func main() {
     let blue = Team()
     let entry = Registration(blue)

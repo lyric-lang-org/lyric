@@ -96,6 +96,7 @@ Get the compiler from [lyriclang.org](https://lyriclang.org/). Keep `stdlib` bes
 package greeting
 
 func main() {
+    // println supplies the newline.
     println("Hello, Lyers!")
 }
 ```
@@ -116,6 +117,7 @@ package game
 
 func biggest_lead(const goals: [i32]) -> i32 {
     var lead = 0
+    // The opening tie counts even if we trail all game.
     var best = 0
     for goal in goals {
         lead += goal
@@ -152,6 +154,7 @@ func main() {
     let row = games[0]
     let record = copy games[0]
 
+    // Correct the game without changing the saved record.
     row[0] = 1
     println(goal)
     println(row)
@@ -180,7 +183,7 @@ package game
 func main() {
     var games = [[-1, 1, 1]]
     let row = games[0]
-    games.push([1, -1])
+    games.push([1, -1])  // May move the borrowed row.
     println(row)
 }
 ```
@@ -214,6 +217,7 @@ class Player {
     }
 }
 
+// The shirt number belongs to the pairing, not the player.
 class Registration {
     number: i32
     func Registration(self, team: Team, player: Player, number: i32) {
@@ -272,6 +276,7 @@ func announce(lead: i32) {
 
 func main() {
     var lead = 2
+    // Capture the lead now, not when the announcer runs.
     spawn announce(lead)
     lead = 1
     println(f"At the desk: {lead}")
@@ -340,6 +345,7 @@ func scan(const line: [u8], var i: u64) -> Token {
 func add(const line: [u8]) {
     var i = 0u64
     var sum = 0i64
+    // A line cannot end just after a plus sign.
     var need_number = true
     while true {
         match scan(line, i) {
@@ -420,6 +426,7 @@ func scan(const line: [u8]) -> [Token] {
         let c = line[i]
         if digit(c) {
             var n = 0i64
+            // Past the limit, keep scanning digits.
             while i < len(line) && digit(line[i]) {
                 if n <= LIMIT { n = 10 * n + (line[i] - '0') }
                 i += 1
@@ -438,6 +445,7 @@ func scan(const line: [u8]) -> [Token] {
             i += 1
         }
     }
+    // Give a missing operand a byte position too.
     tape.push(Token(i, Kind.End))
     return tape
 }
@@ -471,6 +479,7 @@ struct Reader {
     tape: [Token]
     pos: u64 = 0
 
+    // Leave a mismatch for the caller to read.
     func take(self, wanted: u8) -> bool {
         match self.tape[self.pos].kind {
             Mark(c) if c == wanted => {
@@ -505,6 +514,7 @@ struct Reader {
     }
 
     func product(self, const memory: [i64]) -> Result<i64> {
+        // Divide from the left: 20 / 5 / 2 is 2.
         var n = self.atom(memory)?
         var more = true
         while more {
@@ -524,6 +534,7 @@ struct Reader {
     }
 
     func expression(self, const memory: [i64]) -> Result<i64> {
+        // Finish each product before adding it.
         var n = self.product(memory)?
         var more = true
         while more {
@@ -554,10 +565,12 @@ struct Reader {
             Name(slot) => {
                 self.pos = self.pos + 1
                 if self.take('=') {
+                    // Check the whole line before storing.
                     let n = self.answer(memory)?
                     memory[slot] = n
                     return Result<i64>.Ok(n)
                 }
+                // No equals sign. Read the name as an operand.
                 self.pos = self.pos - 1
             }
             _ => {}
@@ -601,6 +614,7 @@ func main() {
     run("a = 12", memory)
     run("z = a * 4", memory)
     run("a = a + 1", memory)
+    // Neither failed assignment should change a.
     run("a = 2$", memory)
     run("a = 12 / (3-3)", memory)
     run("a + z", memory)
@@ -659,6 +673,7 @@ Suppose no job lasts a whole turn.
 package clockwork
 
 func report(start: u8, finish: u8) {
+    // Assume fewer than 256 ticks between readings.
     let ticks = finish !- start
     let end_point = (start as u16) + ticks
     println(f"{start} to {finish}: {ticks} seconds, ending at {end_point}")
@@ -693,6 +708,7 @@ package clockwork
 func main() {
     let total: u16 = 255 + 1
     let hand = 255u8
+    // Widening the result cannot recover a lost carry.
     let next: u16 = hand !+ 1
     println(total)
     println(next)
@@ -740,6 +756,7 @@ func read_clock(high: u8, low: u8) {
         println("no reading")
         return
     }
+    // Strip the validity bit before joining the two bytes.
     let top = high & 127
     let ticks = ((top as u16) << 8) | low
     println(f"{high:08b} {low:08b}: {ticks}")
@@ -778,6 +795,7 @@ package clockwork
 func plot(start: u64, finish: u64) {
     let a = start as f32
     let b = finish as f32
+    // Subtract while the clock still distinguishes each tick.
     let seconds = finish - start
     println(f"{seconds} second job: {b - a} by subtraction")
     println(f"{(seconds as f32) / 60.0f32:.6f} minutes")
@@ -814,6 +832,7 @@ package clockwork
 
 func alarm(part: f64, whole: f64) {
     let x = part / whole
+    // NaN passes neither test, so ask both questions.
     let outside = x < 0.0 || x > 1.0
     let inside = x >= 0.0 && x <= 1.0
     println(f"{x}: outside {outside}, inside {inside}, equal to itself {x == x}")
@@ -864,6 +883,7 @@ func pair(tens: i32, units: i32) -> i32 {
 }
 
 func main() {
+    // Evaluate in written order, then pair by name.
     println(pair(units: mark(2), tens: mark(1)))
 }
 ```
@@ -896,6 +916,7 @@ func report(before: u32, digit: u32, after: u32) {
 
 func main() {
     var number = 12u32
+    // The two reads of number bracket the change.
     report(number, take(number), number)
     report(number, take(number), number)
 }
@@ -928,6 +949,7 @@ func main() {
     var data = [12u32]
     show(data[0], data, advance(data[0]))
     data[0] = 12
+    // Copy before advance changes the first element.
     show(data[0], copy data, advance(data[0]))
 }
 ```
@@ -951,6 +973,7 @@ func weighted(weight: u32 = NORMAL, digit: u32) -> u32 {
 
 func main() {
     println(weighted(3, 7))
+    // Name the digit so the weight can keep its default.
     println(weighted(digit: 7))
     println(weighted(digit: 7, weight: 0))
 }
@@ -978,6 +1001,7 @@ func describe(number: u32) {
     var n = number
     var last: u32
     var count = 0
+    // Even zero has one digit.
     do {
         last = n % 10
         n /= 10
@@ -1026,6 +1050,7 @@ struct Reader {
 
     func field_sum(self) -> u64 {
         var total = 0u64
+        // Read the separator too, but never add it.
         do {
             let b = self.read()
         } while b != 255 {
@@ -1083,6 +1108,7 @@ struct Reader {
 func field(input: Reader, stop: u8) -> gen u8 {
     while input.more() {
         let b = input.read()
+        // Consume the separator without yielding it.
         if b == stop { return }
         yield b
         println(f"resumed after {b}")
@@ -1092,6 +1118,7 @@ func field(input: Reader, stop: u8) -> gen u8 {
 func bad(input: Reader) -> bool {
     for digit in field(input, start()) {
         println(f"inspect {digit}")
+        // Leave the rest of this field unread.
         if digit > 9 { return true }
     }
     println("end of field")
@@ -1140,6 +1167,7 @@ package digits
 
 func dotted(n: u64) {
     if n >= 10 {
+        // Each return prints one more digit.
         dotted(n / 10)
         print(".")
     }
@@ -1194,6 +1222,7 @@ func display(const wire: [u8]) {
                 print(line[i])
             }
             println("")
+            // Keep the buffer for the next line.
             line.truncate(0)
         } else {
             line.push(b)
@@ -1231,6 +1260,7 @@ func main() {
     a.push(9)
     println(a)
     a.truncate(1)
+    // Regrowth gives us zeros, not the discarded values.
     a.resize(4)
     println(a)
     a.truncate(0)
@@ -1262,6 +1292,7 @@ package tape
 func text(const digits: [u8]) -> [u8] {
     var line: [u8] = []
     var i = len(digits)
+    // Make every destination index writable before filling.
     line.resize(i)
     for digit in digits {
         i -= 1
@@ -1309,6 +1340,7 @@ func main() {
     var current = "old"
     issue(copy current)
     println(current)
+    // Unlike the copy, slot names the original array.
     var slot = current
     issue(slot)
     println(current)
@@ -1341,6 +1373,7 @@ func main() {
     var batch = ["0012", "", "0"]
     batch.reserve(12)
     batch[0].reserve(80)
+    // Copy the contents, not the spare capacity.
     let archive = copy batch
     println(f"{capacity(archive)} {capacity(archive[0])}")
     for card in batch {
@@ -1374,7 +1407,7 @@ Now look at the first loop. Four again! `for card in batch` copied a row just to
 ## 5.6 The batch is still there
 ```lyric tape-stale main.ly
 package tape
-
+// Reserving space does not extend a borrow.
 func main() {
     var rows = ["12"]
     rows.reserve(8)
@@ -1399,7 +1432,7 @@ package tape
 
 func grow(rows: [[u8]]) -> u64 { rows.push("3"); return len(rows) }
 func show(const row: [u8], count: u64) { println(row); println(count) }
-
+// The second argument can move the first.
 func main() {
     var rows = ["12"]
     show(rows[0], grow(rows))
@@ -1423,6 +1456,7 @@ func main() {
     line.reserve(80)
     var rows: [[u8]] = []
     rows.push(line)
+    // Only the second row inherits the spare capacity.
     rows.push(replace(line, []))
     line.push('7')
     println(f"{rows[0]} {capacity(rows[0])}")
@@ -1482,6 +1516,7 @@ func next(const line: [u8], var i: u64) -> Span {
     while i < len(line) && line[i] == ' ' { i += 1 }
     let start = i
     while i < len(line) && line[i] != ' ' { i += 1 }
+    // Keep the first byte beyond the word as its limit.
     return Span(start, i)
 }
 
@@ -1531,6 +1566,7 @@ func main() {
     for ch in "7\n" { here.advance(ch) }
     println(view)
     println(saved)
+    // The view follows the slot, not its old contents.
     here = Cursor { line: 9, byte: 42 }
     println(view)
 }
@@ -1559,6 +1595,7 @@ struct Record {
 }
 
 func main() {
+    // Fill a and c only after evaluating d and b.
     let r = Record(d: note(8), b: note(6))
     println("")
     println(r)
@@ -1613,6 +1650,7 @@ struct Token {
             Mark(c) => { println(f"mark {c}") }
             Large => {
                 print("too big: ")
+                // The span still names the original digits.
                 var i = s.at
                 while i < s.past { print([line[i]]); i += 1 }
                 println("")
@@ -1662,6 +1700,7 @@ func display(item: i64 | bool) {
 }
 
 func main() {
+    // Zero and false select different arms.
     display(0i64)
     display(false)
 }
@@ -1687,6 +1726,7 @@ enum Cell { Unset; Set(value: i64) }
 func show(cell: Cell, wanted: i64) {
     match cell {
         Unset => { println("unset") }
+        // A wanted zero counts as found.
         Set(n) if n == wanted => { println("found") }
         Set(0) => { println("zero") }
         Set(n) => { println(f"other: {n}") }
@@ -1728,6 +1768,7 @@ enum Cell { Unset; Set(value: i64) }
 
 func try_first(pair: (Cell, Cell)) -> i64 {
     return match pair {
+        // A failed guard skips the whole arm.
         (Set(n), _) | (_, Set(n)) if n > 0 => { n }
         _ => { 0i64 }
     }
@@ -1735,6 +1776,7 @@ func try_first(pair: (Cell, Cell)) -> i64 {
 
 func try_both(pair: (Cell, Cell)) -> i64 {
     return match pair {
+        // Separate arms give the second cell a chance.
         (Set(n), _) if n > 0 => { n }
         (_, Set(n)) if n > 0 => { n }
         _ => { 0i64 }
@@ -1775,6 +1817,7 @@ func main() {
     let word = Word.Text(line)
     line[0] = '#'
     match word {
+        // The guard edits its own copy of the text.
         Text(b) if decline(b) => { println("accepted") }
         Text(b) => { println(b) }
         End => {}
@@ -1807,6 +1850,7 @@ class Printer {
 func record(printer: Printer?, n: i64) {
     match printer {
         null => { println("no printer") }
+        // Only a real printer gets this far.
         p => { p!.write(n) }
     }
 }
@@ -1860,6 +1904,7 @@ func fetch(b: Cell) -> Result<i64> {
 }
 
 func divide(a: i64, b: Cell) -> Result<i64> {
+    // An unset divisor isn't the same as zero.
     let d = fetch(b)?
     if d == 0 {
         let s = Status.error(StatusCode.InvalidArgument, "division by zero")
@@ -1908,6 +1953,7 @@ func quotient(n: i64, d: i64) -> Result<i64> {
 }
 
 func apply(var acc: i64, const divisors: [i64]) -> Status {
+    // Leave acc alone until every division succeeds.
     var n = acc
     for d in divisors { n = quotient(n, d)? }
     acc = n
@@ -1958,6 +2004,7 @@ struct Formula {
     func stuck(self, ready: bool) -> Result<i64> {
         if self.busy { return Status.error(StatusCode.Aborted, "cycle") }
         self.busy = true
+        // On failure, ? skips the reset below.
         let n = compute(ready)?
         self.busy = false
         return n
@@ -1966,6 +2013,7 @@ struct Formula {
     func evaluate(self, ready: bool) -> Result<i64> {
         if self.busy { return Status.error(StatusCode.Aborted, "cycle") }
         self.busy = true
+        // Keep the result intact until we clear busy.
         let answer = compute(ready)
         self.busy = false
         return answer
@@ -2016,6 +2064,7 @@ func save(const path: [u8], digit: u8) -> Status {
     if digit > 9 { return Status.error(StatusCode.OutOfRange, "not a digit") }
     let file = std.io.create_file(path)?
     let progress = file.write_all([digit])
+    // Close even if the write failed. Report that error first.
     let closed = file.close()
     progress.status?
     assert(progress.written == 1)
@@ -2028,6 +2077,7 @@ func read_digit(file: std.io.File) -> Result<Memory> {
         return Status.error(StatusCode.DataLoss, "missing or bad digit")
     }
     let digit = buf[0]
+    // The file must contain exactly one byte.
     if file.read(buf)? != 0 {
         return Status.error(StatusCode.DataLoss, "extra byte")
     }
@@ -2084,7 +2134,7 @@ This format detects an empty file. It doesn’t prevent one. A failed write can 
 ## 7.5 Who has to look?
 ```lyric key-ignored main.ly
 package desk
-
+// Naming a status doesn't count as using it.
 func main() { let s = Status.ok() }
 ```
 
@@ -2112,6 +2162,7 @@ func connect(plugged: bool) -> Status {
 
 func test(plugged: bool) -> Result<Status> {
     connect(plugged)?
+    // The test succeeded. The printer needs attention.
     let report = Status.error(StatusCode.Unavailable, "no paper")
     return Result<Status>.Ok(report)
 }
@@ -2182,6 +2233,7 @@ func main() {
     first.name[0] = 'P'
     println(f"{a.name} and {b.name}")
 
+    // Detach without destroying so we can rejoin at the tail.
     east.players.remove(a)
     assert(a.home.parent == null)
     assert(east.players.first == b)
@@ -2273,6 +2325,7 @@ class Registration {
     number: i32
     func Registration(self, team: Team, player: Player, number: i32) {
         self.number = number
+        // Losing either parent retires this shirt.
         team.roster.append(self)
         player.entries.append(self)
     }
@@ -2297,6 +2350,7 @@ func main() {
     assert(blue.roster.first == b && pam.entries.last == b)
     assert(blue.roster.last == s && sam.entries.first == s)
     assert(b.player.previous == r && b.team.next == s)
+    // Both rosters read the name from the same player.
     pam.name[0] = 'P'
     red.show()
     blue.show()
@@ -2361,6 +2415,7 @@ func main() {
     desk.list.append(p)
     desk.pick.insert(p)
     assert(desk.list.first == p && desk.pick.child == p)
+    // Both scout links disappear with the player.
     p.destroy()
     println(desk.list.first == null)
     println(desk.pick.child == null)
@@ -2408,7 +2463,7 @@ class Team {
 }
 
 func fold(t: Team) { t.destroy() }
-
+// The compiler sees that fold may destroy a Team.
 func main() {
     let red = Team(1)
     let blue = Team(2)
@@ -2452,6 +2507,7 @@ func main() {
     let blue = Team(club, 2)
     assert(red != blue)
     {
+        // We need blue across the call, not the old list head.
         preserve blue
         fold(red)
         if club.teams.first != null {
@@ -2485,7 +2541,7 @@ class Team {
     func Team(self) { self.games = [[4, 7]] }
     func play(self) { self.games.push([7, 9]) }
 }
-
+// Preserving the team doesn't pin a row in its array.
 func main() {
     let blue = Team()
     preserve blue
@@ -2522,7 +2578,7 @@ class Registration {
 relation relations.DoublyLinkedList<Team:roster, Registration:team> owns
 
 func cancel(r: Registration) { r.destroy() }
-
+// The iterator needs the current entry to find the next.
 func main() {
     let blue = Team()
     let entry = Registration(blue)
@@ -2547,6 +2603,7 @@ alias std.relations as relations
 class Team {
     func Team(self) {}
     func clear(self) {
+        // Ask for the new head after each destruction.
         while self.roster.first != null {
             self.roster.first!.destroy()
         }
@@ -2559,6 +2616,7 @@ class Registration {
         t.roster.append(self)
     }
     final func finish(self) {
+        // The finalizer runs before the links come apart.
         let t = self.team.parent!
         assert(t.roster.first == self)
         println(f"return {self.number}")
@@ -2610,6 +2668,7 @@ relation relations.DoublyLinkedList<Issue:pages, Draft:issue> refs
 
 func prepare(issue: Issue) {
     let draft = Draft(3)
+    // The list keeps this counted draft alive after prepare.
     issue.pages.append(draft)
 }
 
@@ -2619,6 +2678,7 @@ func main() {
     let proof = issue.pages.first!
     issue.pages.first!.score = 4
     println(proof.score)
+    // The proof still holds a reference of its own.
     issue.pages.remove(proof)
     assert(issue.pages.first == null && proof.issue.parent == null)
     issue.destroy()
@@ -2657,6 +2717,7 @@ func report() -> Status {
     let b = file.write_all("B")
     assert(b.status.is_ok() && b.written == 1u64)
     let other = file
+    // Closing through either name closes the shared file.
     let closed = other.close()
     if !closed.is_ok() { return closed }
     let late = file.write_all("C")
@@ -2736,6 +2797,7 @@ func main() {
     let a = club.players.try_insert(east, east.code)
     let b = club.players.try_insert(west, west.code)
     assert(a && b)
+    // Editing this copy cannot rename the indexed player.
     let spelling = east.code.get_name()
     spelling[0] = 'X'
     let p = club.players.get(`E17`)!
@@ -2751,6 +2813,7 @@ func main() {
     println(added)
     assert(extra.league.parent == null)
     assert(club.players.get(`E17`) == east)
+    // The club never took ownership of the duplicate.
     extra.destroy()
     club.destroy()
 }
@@ -2797,6 +2860,7 @@ func main() {
     let b = Booking(s, 42)
     let c = Booking(s, 42)
     let d = Booking(s, 17)
+    // The last arrival fills slot zero but stays last in line.
     cancel.destroy()
     var dense: [i32] = []
     var arrivals: [i32] = []
@@ -2872,6 +2936,7 @@ class Session {
     }
 
     func audit(self) -> Result<Finding> {
+        // Save even an error until we clear the marks.
         let answer = self.scan()
         for b in self.bookings() { b.player.parent!.first_booking = 0u64 }
         return copy answer
@@ -3213,6 +3278,7 @@ import wiring
 import timing
 import reporting
 
+// Load all four implementations before running the circuit.
 func main() { circuit.run() }
 ```
 
@@ -3227,6 +3293,7 @@ package circuit
 import common
 
 func Pin.connect(self, source: Net) {
+    // Change the source without moving the pin on its gate.
     self.net.parent!.loads.remove(self)
     source.loads.append(self)
 }
@@ -3258,7 +3325,7 @@ Files for hidden-scale: main.ly, display/print.ly, units/scale.ly
 ```lyric hidden-scale main.ly
 package main
 import display
-
+// Importing display does not import its dependencies here.
 func main() {
     print_ticks(ticks())
 }
@@ -3268,6 +3335,7 @@ func main() {
 package main
 import units
 
+// Only this file imports units.
 func print_ticks(value: u64) {
     println(f"{value} of {ticks()} ticks")
 }
@@ -3275,6 +3343,7 @@ func print_ticks(value: u64) {
 
 ```lyric hidden-scale units/scale.ly
 package main
+// Even in package main, callers need a direct import.
 func ticks() -> u64 { return 9u64 }
 ```
 
@@ -3333,6 +3402,7 @@ func lower<T: Comparable>(a: [T], key: T) -> u64 {
     var hi = len(a)
     while lo < hi {
         let m = lo + (hi - lo) / 2u64
+        // On a tie, keep looking for an earlier match.
         if a[m].less(key) { lo = m + 1u64 } else { hi = m }
     }
     return lo
@@ -3400,6 +3470,7 @@ func start<T: Timed>(const a: [T], tick: u64) -> u64 {
 
 func replay(const events: [Event], from_tick: u64, until: u64) {
     var i = start(events, from_tick)
+    // Exclude every event at until, even when several tie.
     let end = start(events, until)
     while i < end {
         println(events[i].message)
@@ -3436,6 +3507,7 @@ For a message, print the text. For an array, print the count. There’s a small 
 ```lyric trace-preview main.ly
 func preview<T>(const value: T) {
     matchtype<U> value {
+        // Match text before the general array case.
         [u8] => { println(value) }
         [U] => { println(f"{len(value)} entries") }
         _ => { println(value) }
@@ -3487,6 +3559,7 @@ class Proof {
     final func finish(self) { println("discard proof") }
 }
 
+// The job can outlive its press. Its proof cannot outlive it.
 relation Slot<Press:current, Job:press> refs
 relation Slot<Job:proof, Proof:job> owns
 
@@ -3614,6 +3687,7 @@ func pump(src: io.File, dst: io.File, var total: u64) -> Status {
     } while n != 0u64 {
         block.truncate(n)
         let step = dst.write_all(block)
+        // Count bytes written even on failure.
         total += step.written
         step.status?
     }
@@ -3622,6 +3696,7 @@ func pump(src: io.File, dst: io.File, var total: u64) -> Status {
 func deliver(src: io.File, const path: [u8], var total: u64) -> Status {
     let dst = io.create_file(path)?
     let sent = pump(src, dst, total)
+    // Close the file even if the copy failed.
     let closed = dst.close()
     sent?
     return closed
@@ -3698,6 +3773,7 @@ func record(counts: collections.Dict<[u8], u64>, line: [u8]) {
     } else {
         entry!.value = entry!.value + 1u64
     }
+    // The dictionary owns its key. Reuse the line buffer.
     line.truncate(0)
 }
 
@@ -3713,6 +3789,7 @@ func report(counts: collections.Dict<[u8], u64>) {
     let names = counts.keys()
     for ref name in names {
         let n = counts.get(name)!.value
+        // Break ties by spelling, not visit order.
         if n > high || (n == high && name.less(best)) {
             high = n
             best = copy name
@@ -3788,6 +3865,7 @@ pub func run() {
         Ok(file) => {
             let c = Circuit()
             let loaded = load(c, file)
+            // A bad row must not bypass close.
             let closed = file.close()
             if !closed.is_ok() { println(f"close: {closed.message()}") }
             if loaded && closed.is_ok() {
@@ -3844,6 +3922,7 @@ func load(c: Circuit, file: std.io.File) -> bool {
         match file.read(buffer) {
             Err(e) => { println(f"read: {e.message()}"); return false }
             Ok(count) => {
+                // At EOF, keep any unfinished row.
                 if count == 0 && len(line) == 0 { return true }
                 var i = 0u64
                 while i < count || count == 0 {
@@ -3914,6 +3993,7 @@ func print_line(text: [u8]) {
 }
 
 nosuspend func submit(const text: [u8]) {
+    // Format now. Only the printing runs later.
     spawn print_line(format(number: 7, text: text))
 }
 
@@ -3971,6 +4051,7 @@ func trial(size: u64) {
     spawn offer(q, 3)
     cooperate()
     take(q)
+    // Drain accepted values, but reject offers still waiting.
     q.close()
     while take(q) {}
     cooperate()
@@ -4028,6 +4109,7 @@ func source(blocks: fibers.Channel<[u8]>) {
 }
 
 func split(blocks: fibers.Channel<[u8]>, lines: fibers.Channel<[u8]>) {
+    // A line can span blocks, so keep it between receives.
     var line: [u8] = []
     do {
         let more = match blocks.receive() {
@@ -4044,6 +4126,7 @@ func split(blocks: fibers.Channel<[u8]>, lines: fibers.Channel<[u8]>) {
             Closed => { false }
         }
     } while more
+    // Send a final unterminated line, but no extra empty one.
     if len(line) != 0u64 { lines.send(replace(line, [])) }
     lines.close()
 }
@@ -4105,6 +4188,7 @@ func main() {
     var block = "again"
     let a = q.send(copy block)
     println((a, block))
+    // A refused send cannot undo the move out of block.
     let b = q.send(replace(block, []))
     println((b, block))
 }
@@ -4123,7 +4207,7 @@ A stack stays put. Does everything it refers to?
 
 ```lyric paused-row main.ly
 var rows: [[i32]]
-
+// The queued append can invalidate row at cooperate().
 func append() { rows.push([8]) }
 
 func main() {
@@ -4180,6 +4264,7 @@ func main() {
     var block = ['A', 0u8, 'B', 10u8]
     block.reserve(64)
     println((len(block), contains(block, 0u8), contains(block, 10u8)))
+    // The newline is still in storage but outside the search.
     block.truncate(3)
     println((len(block), contains(block, 0u8), contains(block, 10u8)))
     println(contains([], 0u8))
@@ -4192,6 +4277,7 @@ func main() {
 
 int32_t block_has(const uint8_t *p, uint64_t n, uint8_t target)
 {
+    // An empty array need not supply a valid pointer.
     if (n == 0) return 0;
     return memchr(p, target, (size_t)n) != NULL;
 }
@@ -4239,6 +4325,7 @@ extern "C" func block_fold(bytes: ref [u8]) -> Counts
 
 ffi func normalize(var bytes: [u8]) -> u64 {
     let counts = block_fold(ref bytes)
+    // C compacts the bytes. Only Lyric changes the length.
     bytes.truncate(counts.used)
     return counts.ends
 }
@@ -4264,6 +4351,7 @@ ly_native_lines__Counts block_fold(uint8_t *p, uint64_t n)
 {
     uint64_t out = 0, ends = 0;
     for (uint64_t i = 0; i < n; ++i) {
+        // Drop CR only in a pair. Keep a lone CR.
         if (p[i] == 13 && i + 1 < n && p[i + 1] == 10)
             continue;
         if (p[i] == 10) ++ends;
@@ -4308,7 +4396,7 @@ func finish(bytes: [u8]) -> u8 {
     bytes.push(10u8)
     return 10u8
 }
-
+// finish may move the bytes already promised to C.
 ffi func check(bytes: [u8]) -> bool {
     return block_has(bytes, finish(bytes)) != 0
 }
@@ -4324,6 +4412,7 @@ func main() {
 
 int32_t block_has(const uint8_t *p, uint64_t n, uint8_t target)
 {
+    // This stub cannot run: the caller fails to compile.
     return 0;
 }
 ```
@@ -4405,6 +4494,7 @@ class Gate {
         var latest = 0u64
         var i = 0u32
         while i < n {
+            // Each lookup starts at the list head.
             let t = self.inputs.get_at(i).arrival()
             if t > latest { latest = t }
             i += 1u32
@@ -4436,6 +4526,7 @@ func main() {
         let gate = Gate(output, row as u64)
         var i = 0u32
         while i < WIDTH {
+            // Move the slow input so no fixed pin always wins.
             let source = if i == row % WIDTH { late } else { early }
             let pin = Pin(gate, source)
             i += 1u32
@@ -4568,6 +4659,7 @@ func smaller<T>(a: T, b: T) -> T where T: Comparable {
 }
 
 func main() {
+    // The open call lets each argument span several lines.
     println(smaller(
         10 +
         2,
@@ -4627,6 +4719,7 @@ Byte escapes: `\n`, `\r`, `\t`, `\\`, `\'`, `\"`, `\0` and `\xHH` (two hex digit
 package sample
 
 func main() {
+    // Compare one byte, a UTF-8 letter and four literal bytes.
     let byte_text = "\xE9"
     let letter = "\u{E9}"
     let raw = """\xE9"""
@@ -4805,7 +4898,7 @@ An unsuffixed integer literal takes its type from the destination (`let n: u8 = 
 
 ```lyric byte-limit main.ly
 package bounds
-
+// The literal must fit the other operand's byte type.
 func main() {
     let sample = 1u8
     println(sample < 300)
@@ -4844,6 +4937,7 @@ var spare: Bin
 
 func main() {
     var shelf: [Bin] = []
+    // Compare default storage with an explicit Bin().
     shelf.resize(1)
     shelf.push(Bin())
     println((spare.reorder, shelf[0].reorder, shelf[1].reorder))
@@ -4891,6 +4985,7 @@ Assignment is a statement. Compound forms `+=`, `-=`, `*=`, `/=`, `!+=`, `!-=`, 
 package widths
 
 func main() {
+    // The byte operand fixes the width before assignment.
     let a: u16 = 255u8 !+ 1
     let b: u16 = 255 !+ 1
     let c: u16 = 65535 !+ 1
@@ -4917,6 +5012,7 @@ package wire
 func main() {
     let sample = 1u8
     let delta: i8 = -1
+    // Keep the low byte before widening it as unsigned.
     let code = delta !as u8
     println((sample < 300u16, delta < 0u64))
     println((delta !as u16, code as u16))
@@ -4951,6 +5047,7 @@ package pages
 
 func main() {
     let offset = -7
+    // Division rounds toward zero; the shift rounds down.
     println((offset / 4, offset % 4))
     println((offset >> 2, offset & 3))
 }
@@ -4992,6 +5089,7 @@ package meter
 
 func main() {
     let cold = -0.0f32
+    // Equality hides the sign that the bit pattern preserves.
     println((cold == 0.0f32, cold as i32))
     println(f"{cold:.2f} {f32_bits(cold):08x} {f64_bits(cold):016x}")
 }
@@ -5034,6 +5132,7 @@ package report
 func main() {
     let label = "\u{E9}"
     println(f"[{label:4s}] [{42:+06d}] [{1000:2}]")
+    // Both ties round to an even integer.
     println(f"{2.5:.0f} {3.5:.0f} {999.5:.3g}")
     let rate = 1000000.0
     println(f"{rate} {rate:.1e} {rate:.1f}")
@@ -5101,6 +5200,7 @@ func main() {
     var draft = [0]
     draft = page
     page[0] = 6
+    // This is the last use of the old buffer. It can move.
     saved = page
     page = [9]
     println((draft, saved, page))
@@ -5121,7 +5221,7 @@ package proof
 var saved: [i32]
 func main() {
     var page = [4]
-    saved = page
+    saved = page  // The move leaves page unreadable.
     println(page)
 }
 ```
@@ -5145,6 +5245,7 @@ func prepare(slot: [i32]) -> [i32] {
 }
 func main() {
     var page = [1]
+    // prepare changes the old page before replace takes it.
     let prior = replace(page, prepare(page))
     println((prior, page))
 }
@@ -5181,6 +5282,7 @@ func see(n: i32, const row: [i32], var cell: i32, delta: i32) {
 }
 func main() {
     var a = [3]
+    // Only the first argument saves the old value.
     see(a[0], a, a[0], revise(a[0]))
 }
 ```
@@ -5317,6 +5419,7 @@ func trial() -> Status {
     let f = io.create_file("stamp")?
     let other = f
     let sent = f.write_all("X")
+    // Close through the alias even if the write failed.
     let closed = other.close()
     sent.status?
     closed?
@@ -5469,6 +5572,7 @@ Files for link-version: main.ly, support.c
 extern "C" func major_version(v: u32) -> u32
 
 ffi func main() {
+    // Pack version 3.7 with the minor number in the low byte.
     println(major_version(3u32 * 256u32 + 7u32))
 }
 ```
@@ -5477,6 +5581,7 @@ ffi func main() {
 #include "lyric_native.h"
 
 uint32_t major_version(uint32_t v) {
+    // Discard the minor version, not the whole low word.
     return v >> 8;
 }
 ```
@@ -5549,6 +5654,7 @@ Subtract the smaller reading from the larger, halve the difference and walk that
 
 ```lyric mean-readings main.ly
 func middle(a: u64, b: u64) -> u64 {
+    // Avoid adding a and b: their sum may overflow.
     if a < b { return a + (b - a) / 2u64 }
     return b + (a - b) / 2u64
 }
@@ -5585,6 +5691,7 @@ func pack(var rows: [[u8]]) {
     var r = 0u64
     while r < len(rows) {
         if len(rows[r]) != 0u64 {
+            // Move the buffer, including its spare capacity.
             if w != r { rows[w] = replace(rows[r], []) }
             w += 1u64
         }
@@ -5623,6 +5730,7 @@ alias std.relations as relations
 class Team {
     func Team(self) {}
     func cancel_even(self) {
+        // Finish walking the roster before removing anyone.
         for r in self.roster() {
             if r.number % 2 == 0 { self.pending.append(r) }
         }

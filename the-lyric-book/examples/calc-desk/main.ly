@@ -20,6 +20,7 @@ func main() {
     run("a = 12", memory)
     run("z = a * 4", memory)
     run("a = a + 1", memory)
+    // Neither failed assignment should change a.
     run("a = 2$", memory)
     run("a = 12 / (3-3)", memory)
     run("a + z", memory)

@@ -8,6 +8,7 @@ func kind(text: [u8]) -> Sym {
 
 func report(events: [[u8]]) {
     let counts = collections.Dict<Sym, u64>()
+    // Preload every category so lookup cannot miss.
     for key in [`ok`, `retry`, `other`] { counts.set(key, 0u64) }
     for ref event in events {
         let entry = counts.get(kind(event))!

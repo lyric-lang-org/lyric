@@ -63,7 +63,8 @@ def main():
     header.write_text('<style>' + (HERE / 'print.css').read_text() + '</style>')
     html = output / 'introducing-lyric.html'
     pdf = output / 'introducing-lyric-interior.pdf'
-    subprocess.run(['pandoc', str(manuscript), '--standalone', '--toc', '--toc-depth=2',
+    subprocess.run(['pandoc', str(manuscript), '--syntax-highlighting=none',
+                    '--standalone', '--toc', '--toc-depth=2',
                     '--metadata', 'title=Introducing Lyric', '-V', 'pagetitle=Introducing Lyric',
                     '-V', 'title=', '--include-before-body', str(titlefile),
                     '--include-in-header', str(header), '-o', str(html)], check=True)

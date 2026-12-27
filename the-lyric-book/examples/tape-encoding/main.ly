@@ -4,6 +4,7 @@ func main() {
     let name = "é"
     println(len(name))
     for b in name { println(b) }
+    // A zero byte is data, not the end of the key.
     var key = [65u8, 0, 66]
     println(len(key))
     println(key.equals([65u8, 0, 67]))

@@ -1,6 +1,7 @@
 package sample
 
 func main() {
+    // Compare one byte, a UTF-8 letter and four literal bytes.
     let byte_text = "\xE9"
     let letter = "\u{E9}"
     let raw = """\xE9"""

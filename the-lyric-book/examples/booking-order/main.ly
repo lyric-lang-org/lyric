@@ -21,6 +21,7 @@ func main() {
     let b = Booking(s, 42)
     let c = Booking(s, 42)
     let d = Booking(s, 17)
+    // The last arrival fills slot zero but stays last in line.
     cancel.destroy()
     var dense: [i32] = []
     var arrivals: [i32] = []

@@ -13,6 +13,7 @@ class Player {
     }
 }
 
+// The shirt number belongs to the pairing, not the player.
 class Registration {
     number: i32
     func Registration(self, team: Team, player: Player, number: i32) {

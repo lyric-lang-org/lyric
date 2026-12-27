@@ -7,6 +7,7 @@ func main() {
     let least = -128i8
     println(!-least)
     let back = -1i8
+    // Wrapping to eight bits first changes which bits survive.
     println(back !as u16)
     println((back !as u8) as u16)
 }

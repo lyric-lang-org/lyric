@@ -7,6 +7,7 @@ class Proof {
     final func finish(self) { println("discard proof") }
 }
 
+// The job can outlive its press. Its proof cannot outlive it.
 relation Slot<Press:current, Job:press> refs
 relation Slot<Job:proof, Proof:job> owns
 

@@ -17,6 +17,7 @@ func main() {
     for ch in "7\n" { here.advance(ch) }
     println(view)
     println(saved)
+    // The view follows the slot, not its old contents.
     here = Cursor { line: 9, byte: 42 }
     println(view)
 }

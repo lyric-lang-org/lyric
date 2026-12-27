@@ -11,6 +11,7 @@ pub func run() {
     c.report(`out`)
 
     let supplied = c.read(`start`, 0u64, [])
+    // Reject the second driver before creating its input.
     let duplicate = c.read(`start`, 99u64, [`extra`])
     assert(supplied && !duplicate && c.nets.get(`extra`) == null)
     c.report(`out`)
@@ -20,6 +21,7 @@ pub func run() {
     let right = c.nets.get(`right`)!.driver.child!
     let pin = right.inputs.first!
     assert(stem.loads.get_count() == 2u32)
+    // Feed the output back into its own path to test for a loop.
     pin.connect(output)
     assert(stem.loads.get_count() == 1u32 && output.loads.first == pin)
     c.report(`out`)

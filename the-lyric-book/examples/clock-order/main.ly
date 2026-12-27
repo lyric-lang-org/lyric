@@ -6,6 +6,7 @@ func sample(n: i32) -> i32 {
 }
 
 func main() {
+    // Multiplication groups first, but sample(2) runs first.
     let total = sample(2) + sample(3) * sample(4)
     println(total)
     let ready = total > 0 || sample(5) > 0

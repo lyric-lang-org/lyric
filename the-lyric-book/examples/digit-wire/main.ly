@@ -16,6 +16,7 @@ struct Reader {
 
     func field_sum(self) -> u64 {
         var total = 0u64
+        // Read the separator too, but never add it.
         do {
             let b = self.read()
         } while b != 255 {

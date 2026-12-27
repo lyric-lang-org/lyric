@@ -13,6 +13,7 @@ func source(blocks: fibers.Channel<[u8]>) {
 }
 
 func split(blocks: fibers.Channel<[u8]>, lines: fibers.Channel<[u8]>) {
+    // A line can span blocks, so keep it between receives.
     var line: [u8] = []
     do {
         let more = match blocks.receive() {
@@ -29,6 +30,7 @@ func split(blocks: fibers.Channel<[u8]>, lines: fibers.Channel<[u8]>) {
             Closed => { false }
         }
     } while more
+    // Send a final unterminated line, but no extra empty one.
     if len(line) != 0u64 { lines.send(replace(line, [])) }
     lines.close()
 }

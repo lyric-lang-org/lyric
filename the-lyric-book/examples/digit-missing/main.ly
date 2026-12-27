@@ -1,5 +1,5 @@
 package digits
-
+// A zero input skips the only assignment to last.
 func main() {
     var last: i32
     var n = 0

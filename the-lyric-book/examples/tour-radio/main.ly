@@ -8,6 +8,7 @@ func announce(lead: i32) {
 
 func main() {
     var lead = 2
+    // Capture the lead now, not when the announcer runs.
     spawn announce(lead)
     lead = 1
     println(f"At the desk: {lead}")

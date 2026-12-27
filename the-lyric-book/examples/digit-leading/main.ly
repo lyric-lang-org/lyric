@@ -4,6 +4,7 @@ func describe(number: u32) {
     var n = number
     var last: u32
     var count = 0
+    // Even zero has one digit.
     do {
         last = n % 10
         n /= 10

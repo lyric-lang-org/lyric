@@ -12,6 +12,7 @@ func report(before: u32, digit: u32, after: u32) {
 
 func main() {
     var number = 12u32
+    // The two reads of number bracket the change.
     report(number, take(number), number)
     report(number, take(number), number)
 }

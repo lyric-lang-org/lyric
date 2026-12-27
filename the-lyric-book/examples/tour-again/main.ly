@@ -6,6 +6,7 @@ func main() {
     println(row)
     games.push([1, -1])
     games[0][0] = 1
+    // The outer array may have moved. Borrow the row anew.
     let current = games[0]
     println(current)
 }

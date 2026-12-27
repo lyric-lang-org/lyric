@@ -3,6 +3,7 @@ alias std.relations as relations
 class Team {
     func Team(self) {}
     func cancel_even(self) {
+        // Finish walking the roster before removing anyone.
         for r in self.roster() {
             if r.number % 2 == 0 { self.pending.append(r) }
         }

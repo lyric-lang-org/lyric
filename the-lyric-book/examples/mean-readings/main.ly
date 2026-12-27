@@ -1,4 +1,5 @@
 func middle(a: u64, b: u64) -> u64 {
+    // Avoid adding a and b: their sum may overflow.
     if a < b { return a + (b - a) / 2u64 }
     return b + (a - b) / 2u64
 }

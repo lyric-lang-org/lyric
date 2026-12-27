@@ -5,6 +5,7 @@ func smaller<T>(a: T, b: T) -> T where T: Comparable {
 }
 
 func main() {
+    // The open call lets each argument span several lines.
     println(smaller(
         10 +
         2,

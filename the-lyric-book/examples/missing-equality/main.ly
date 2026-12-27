@@ -6,7 +6,7 @@ struct Stamp {
         return self.tick < other.tick
     }
 }
-
+// Comparable needs equals too, even if we only call less.
 func earlier<T: Comparable>(a: T, b: T) -> bool {
     return a.less(b)
 }

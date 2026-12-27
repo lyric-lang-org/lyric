@@ -6,6 +6,7 @@ func connect(plugged: bool) -> Status {
 
 func test(plugged: bool) -> Result<Status> {
     connect(plugged)?
+    // The test succeeded. The printer needs attention.
     let report = Status.error(StatusCode.Unavailable, "no paper")
     return Result<Status>.Ok(report)
 }

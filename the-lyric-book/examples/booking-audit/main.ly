@@ -46,6 +46,7 @@ class Session {
     }
 
     func audit(self) -> Result<Finding> {
+        // Save even an error until we clear the marks.
         let answer = self.scan()
         for b in self.bookings() { b.player.parent!.first_booking = 0u64 }
         return copy answer

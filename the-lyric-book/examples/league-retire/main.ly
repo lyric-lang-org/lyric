@@ -13,6 +13,7 @@ func main() {
     desk.list.append(p)
     desk.pick.insert(p)
     assert(desk.list.first == p && desk.pick.child == p)
+    // Both scout links disappear with the player.
     p.destroy()
     println(desk.list.first == null)
     println(desk.pick.child == null)

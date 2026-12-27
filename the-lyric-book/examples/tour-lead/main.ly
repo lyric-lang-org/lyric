@@ -2,6 +2,7 @@ package game
 
 func biggest_lead(const goals: [i32]) -> i32 {
     var lead = 0
+    // The opening tie counts even if we trail all game.
     var best = 0
     for goal in goals {
         lead += goal

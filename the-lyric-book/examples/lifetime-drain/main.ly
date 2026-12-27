@@ -5,6 +5,7 @@ alias std.relations as relations
 class Team {
     func Team(self) {}
     func clear(self) {
+        // Ask for the new head after each destruction.
         while self.roster.first != null {
             self.roster.first!.destroy()
         }
@@ -17,6 +18,7 @@ class Registration {
         t.roster.append(self)
     }
     final func finish(self) {
+        // The finalizer runs before the links come apart.
         let t = self.team.parent!
         assert(t.roster.first == self)
         println(f"return {self.number}")

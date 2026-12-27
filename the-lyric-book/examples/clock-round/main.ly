@@ -2,6 +2,7 @@ package clockwork
 
 func main() {
     let error = -7
+    // Division rounds toward zero; a signed shift rounds down.
     println(error / 2)
     println(error % 2)
     println(error >> 1)

@@ -3,6 +3,7 @@ func pack(var rows: [[u8]]) {
     var r = 0u64
     while r < len(rows) {
         if len(rows[r]) != 0u64 {
+            // Move the buffer, including its spare capacity.
             if w != r { rows[w] = replace(rows[r], []) }
             w += 1u64
         }

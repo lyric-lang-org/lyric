@@ -6,6 +6,7 @@ func main() {
     let row = games[0]
     let record = copy games[0]
 
+    // Correct the game without changing the saved record.
     row[0] = 1
     println(goal)
     println(row)

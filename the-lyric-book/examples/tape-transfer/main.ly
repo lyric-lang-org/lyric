@@ -5,6 +5,7 @@ func main() {
     line.reserve(80)
     var rows: [[u8]] = []
     rows.push(line)
+    // Only the second row inherits the spare capacity.
     rows.push(replace(line, []))
     line.push('7')
     println(f"{rows[0]} {capacity(rows[0])}")

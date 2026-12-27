@@ -2,6 +2,7 @@ package league
 
 func audit(const codes: [i32]) {
     var later = 0u64
+    // 42 repeats before 17, even though 17 came first.
     while later < len(codes) {
         var earlier = 0u64
         while earlier < later {

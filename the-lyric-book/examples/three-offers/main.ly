@@ -20,6 +20,7 @@ func trial(size: u64) {
     spawn offer(q, 3)
     cooperate()
     take(q)
+    // Drain accepted values, but reject offers still waiting.
     q.close()
     while take(q) {}
     cooperate()

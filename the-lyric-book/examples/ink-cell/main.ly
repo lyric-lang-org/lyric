@@ -5,6 +5,7 @@ enum Cell { Unset; Set(value: i64) }
 func show(cell: Cell, wanted: i64) {
     match cell {
         Unset => { println("unset") }
+        // A wanted zero counts as found.
         Set(n) if n == wanted => { println("found") }
         Set(0) => { println("zero") }
         Set(n) => { println(f"other: {n}") }

@@ -11,6 +11,7 @@ struct Formula {
     func stuck(self, ready: bool) -> Result<i64> {
         if self.busy { return Status.error(StatusCode.Aborted, "cycle") }
         self.busy = true
+        // On failure, ? skips the reset below.
         let n = compute(ready)?
         self.busy = false
         return n
@@ -19,6 +20,7 @@ struct Formula {
     func evaluate(self, ready: bool) -> Result<i64> {
         if self.busy { return Status.error(StatusCode.Aborted, "cycle") }
         self.busy = true
+        // Keep the result intact until we clear busy.
         let answer = compute(ready)
         self.busy = false
         return answer

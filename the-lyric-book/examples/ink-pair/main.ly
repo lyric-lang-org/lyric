@@ -4,6 +4,7 @@ enum Cell { Unset; Set(value: i64) }
 
 func try_first(pair: (Cell, Cell)) -> i64 {
     return match pair {
+        // A failed guard skips the whole arm.
         (Set(n), _) | (_, Set(n)) if n > 0 => { n }
         _ => { 0i64 }
     }
@@ -11,6 +12,7 @@ func try_first(pair: (Cell, Cell)) -> i64 {
 
 func try_both(pair: (Cell, Cell)) -> i64 {
     return match pair {
+        // Separate arms give the second cell a chance.
         (Set(n), _) if n > 0 => { n }
         (_, Set(n)) if n > 0 => { n }
         _ => { 0i64 }

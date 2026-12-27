@@ -7,6 +7,7 @@ pub func run() {
         Ok(file) => {
             let c = Circuit()
             let loaded = load(c, file)
+            // A bad row must not bypass close.
             let closed = file.close()
             if !closed.is_ok() { println(f"close: {closed.message()}") }
             if loaded && closed.is_ok() {

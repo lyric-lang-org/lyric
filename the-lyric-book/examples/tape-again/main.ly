@@ -6,6 +6,7 @@ func main() {
     let digit = rows[pos][0]
     let old = copy rows[pos]
     rows.push("3")
+    // Keep the index across push, not a borrow of the row.
     let first = rows[pos]
     first[0] = '9'
     println(digit)

@@ -4,6 +4,7 @@ func main() {
     var batch = ["0012", "", "0"]
     batch.reserve(12)
     batch[0].reserve(80)
+    // Copy the contents, not the spare capacity.
     let archive = copy batch
     println(f"{capacity(archive)} {capacity(archive[0])}")
     for card in batch {

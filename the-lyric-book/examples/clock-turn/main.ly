@@ -1,6 +1,7 @@
 package clockwork
 
 func report(start: u8, finish: u8) {
+    // Assume fewer than 256 ticks between readings.
     let ticks = finish !- start
     let end_point = (start as u16) + ticks
     println(f"{start} to {finish}: {ticks} seconds, ending at {end_point}")

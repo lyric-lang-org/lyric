@@ -39,6 +39,7 @@ func load(c: Circuit, file: std.io.File) -> bool {
         match file.read(buffer) {
             Err(e) => { println(f"read: {e.message()}"); return false }
             Ok(count) => {
+                // At EOF, keep any unfinished row.
                 if count == 0 && len(line) == 0 { return true }
                 var i = 0u64
                 while i < count || count == 0 {

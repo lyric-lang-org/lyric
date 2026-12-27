@@ -7,6 +7,7 @@ func record(counts: collections.Dict<[u8], u64>, line: [u8]) {
     } else {
         entry!.value = entry!.value + 1u64
     }
+    // The dictionary owns its key. Reuse the line buffer.
     line.truncate(0)
 }
 
@@ -22,6 +23,7 @@ func report(counts: collections.Dict<[u8], u64>) {
     let names = counts.keys()
     for ref name in names {
         let n = counts.get(name)!.value
+        // Break ties by spelling, not visit order.
         if n > high || (n == high && name.less(best)) {
             high = n
             best = copy name

@@ -10,6 +10,7 @@ struct Record {
 }
 
 func main() {
+    // Fill a and c only after evaluating d and b.
     let r = Record(d: note(8), b: note(6))
     println("")
     println(r)

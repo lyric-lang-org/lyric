@@ -21,6 +21,7 @@ func next(const line: [u8], var i: u64) -> Span {
     while i < len(line) && line[i] == ' ' { i += 1 }
     let start = i
     while i < len(line) && line[i] != ' ' { i += 1 }
+    // Keep the first byte beyond the word as its limit.
     return Span(start, i)
 }
 

@@ -10,5 +10,6 @@ func pair(tens: i32, units: i32) -> i32 {
 }
 
 func main() {
+    // Evaluate in written order, then pair by name.
     println(pair(units: mark(2), tens: mark(1)))
 }

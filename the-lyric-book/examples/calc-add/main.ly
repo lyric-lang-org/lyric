@@ -29,6 +29,7 @@ func scan(const line: [u8], var i: u64) -> Token {
 func add(const line: [u8]) {
     var i = 0u64
     var sum = 0i64
+    // A line cannot end just after a plus sign.
     var need_number = true
     while true {
         match scan(line, i) {

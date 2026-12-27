@@ -10,6 +10,7 @@ func report() -> Status {
     let b = file.write_all("B")
     assert(b.status.is_ok() && b.written == 1u64)
     let other = file
+    // Closing through either name closes the shared file.
     let closed = other.close()
     if !closed.is_ok() { return closed }
     let late = file.write_all("C")

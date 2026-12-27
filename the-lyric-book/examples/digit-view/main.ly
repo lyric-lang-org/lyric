@@ -13,5 +13,6 @@ func main() {
     var data = [12u32]
     show(data[0], data, advance(data[0]))
     data[0] = 12
+    // Copy before advance changes the first element.
     show(data[0], copy data, advance(data[0]))
 }

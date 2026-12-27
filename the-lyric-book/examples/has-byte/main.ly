@@ -8,6 +8,7 @@ func main() {
     var block = ['A', 0u8, 'B', 10u8]
     block.reserve(64)
     println((len(block), contains(block, 0u8), contains(block, 10u8)))
+    // The newline is still in storage but outside the search.
     block.truncate(3)
     println((len(block), contains(block, 0u8), contains(block, 10u8)))
     println(contains([], 0u8))

@@ -20,6 +20,7 @@ class Scout {
         return true
     }
     func drop(self, p: Player) {
+        // A pick must still be on the watch list.
         if self.pick.child == p { self.pick.remove(p) }
         self.list.remove(p)
     }
@@ -44,6 +45,7 @@ func main() {
     assert(desk.pick.child == null && sam.chosen.parent == null)
     assert(sam.watch.parent == null)
     println(desk.choose(pam))
+    // The league owns the players. The scout only watches.
     desk.destroy()
     assert(pam.watch.parent == null && pam.chosen.parent == null)
     println(pam.name)

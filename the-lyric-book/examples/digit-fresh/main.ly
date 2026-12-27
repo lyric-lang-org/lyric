@@ -6,6 +6,7 @@ func stamp(row: [u32] = [0]) {
 }
 
 func main() {
+    // Omit the row twice and each call gets its own counter.
     stamp()
     stamp()
     var saved = [5u32]

@@ -11,6 +11,7 @@ func main() {
     a.push(9)
     println(a)
     a.truncate(1)
+    // Regrowth gives us zeros, not the discarded values.
     a.resize(4)
     println(a)
     a.truncate(0)

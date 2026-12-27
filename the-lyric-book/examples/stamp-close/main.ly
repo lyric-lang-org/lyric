@@ -4,6 +4,7 @@ func trial() -> Status {
     let f = io.create_file("stamp")?
     let other = f
     let sent = f.write_all("X")
+    // Close through the alias even if the write failed.
     let closed = other.close()
     sent.status?
     closed?

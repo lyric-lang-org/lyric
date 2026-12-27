@@ -34,6 +34,7 @@ class Gate {
         var latest = 0u64
         var i = 0u32
         while i < n {
+            // Each lookup starts at the list head.
             let t = self.inputs.get_at(i).arrival()
             if t > latest { latest = t }
             i += 1u32
@@ -65,6 +66,7 @@ func main() {
         let gate = Gate(output, row as u64)
         var i = 0u32
         while i < WIDTH {
+            // Move the slow input so no fixed pin always wins.
             let source = if i == row % WIDTH { late } else { early }
             let pin = Pin(gate, source)
             i += 1u32

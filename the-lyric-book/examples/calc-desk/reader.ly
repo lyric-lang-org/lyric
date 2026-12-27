@@ -14,6 +14,7 @@ struct Reader {
     tape: [Token]
     pos: u64 = 0
 
+    // Leave a mismatch for the caller to read.
     func take(self, wanted: u8) -> bool {
         match self.tape[self.pos].kind {
             Mark(c) if c == wanted => {
@@ -48,6 +49,7 @@ struct Reader {
     }
 
     func product(self, const memory: [i64]) -> Result<i64> {
+        // Divide from the left: 20 / 5 / 2 is 2.
         var n = self.atom(memory)?
         var more = true
         while more {
@@ -67,6 +69,7 @@ struct Reader {
     }
 
     func expression(self, const memory: [i64]) -> Result<i64> {
+        // Finish each product before adding it.
         var n = self.product(memory)?
         var more = true
         while more {
@@ -97,10 +100,12 @@ struct Reader {
             Name(slot) => {
                 self.pos = self.pos + 1
                 if self.take('=') {
+                    // Check the whole line before storing.
                     let n = self.answer(memory)?
                     memory[slot] = n
                     return Result<i64>.Ok(n)
                 }
+                // No equals sign. Read the name as an operand.
                 self.pos = self.pos - 1
             }
             _ => {}

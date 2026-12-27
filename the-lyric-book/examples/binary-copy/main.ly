@@ -8,6 +8,7 @@ func pump(src: io.File, dst: io.File, var total: u64) -> Status {
     } while n != 0u64 {
         block.truncate(n)
         let step = dst.write_all(block)
+        // Count bytes written even on failure.
         total += step.written
         step.status?
     }
@@ -16,6 +17,7 @@ func pump(src: io.File, dst: io.File, var total: u64) -> Status {
 func deliver(src: io.File, const path: [u8], var total: u64) -> Status {
     let dst = io.create_file(path)?
     let sent = pump(src, dst, total)
+    // Close the file even if the copy failed.
     let closed = dst.close()
     sent?
     return closed

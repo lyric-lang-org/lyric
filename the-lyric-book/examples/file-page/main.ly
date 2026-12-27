@@ -7,6 +7,7 @@ func main() {
     var draft = [0]
     draft = page
     page[0] = 6
+    // This is the last use of the old buffer. It can move.
     saved = page
     page = [9]
     println((draft, saved, page))

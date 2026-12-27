@@ -31,6 +31,7 @@ class Registration {
     number: i32
     func Registration(self, team: Team, player: Player, number: i32) {
         self.number = number
+        // Losing either parent retires this shirt.
         team.roster.append(self)
         player.entries.append(self)
     }
@@ -55,6 +56,7 @@ func main() {
     assert(blue.roster.first == b && pam.entries.last == b)
     assert(blue.roster.last == s && sam.entries.first == s)
     assert(b.player.previous == r && b.team.next == s)
+    // Both rosters read the name from the same player.
     pam.name[0] = 'P'
     red.show()
     blue.show()

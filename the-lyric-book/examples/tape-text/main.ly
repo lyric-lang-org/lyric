@@ -3,6 +3,7 @@ package tape
 func text(const digits: [u8]) -> [u8] {
     var line: [u8] = []
     var i = len(digits)
+    // Make every destination index writable before filling.
     line.resize(i)
     for digit in digits {
         i -= 1

@@ -8,6 +8,7 @@ func weighted(weight: u32 = NORMAL, digit: u32) -> u32 {
 
 func main() {
     println(weighted(3, 7))
+    // Name the digit so the weight can keep its default.
     println(weighted(digit: 7))
     println(weighted(digit: 7, weight: 0))
 }

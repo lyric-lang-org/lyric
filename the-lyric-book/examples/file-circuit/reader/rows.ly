@@ -3,6 +3,7 @@ import common
 
 class Circuit {
     private func wire(self, name: Sym) -> Net {
+        // An earlier input may already name this output.
         let found = self.nets.get(name)
         if found != null { return found! }
         let fresh = Net(name)

@@ -11,6 +11,7 @@ func main() {
     var current = "old"
     issue(copy current)
     println(current)
+    // Unlike the copy, slot names the original array.
     var slot = current
     issue(slot)
     println(current)

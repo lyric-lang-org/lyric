@@ -12,6 +12,7 @@ func fetch(b: Cell) -> Result<i64> {
 }
 
 func divide(a: i64, b: Cell) -> Result<i64> {
+    // An unset divisor isn't the same as zero.
     let d = fetch(b)?
     if d == 0 {
         let s = Status.error(StatusCode.InvalidArgument, "division by zero")

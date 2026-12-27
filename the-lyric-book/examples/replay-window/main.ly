@@ -26,6 +26,7 @@ func start<T: Timed>(const a: [T], tick: u64) -> u64 {
 
 func replay(const events: [Event], from_tick: u64, until: u64) {
     var i = start(events, from_tick)
+    // Exclude every event at until, even when several tie.
     let end = start(events, until)
     while i < end {
         println(events[i].message)

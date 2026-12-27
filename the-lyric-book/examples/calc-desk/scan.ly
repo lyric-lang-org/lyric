@@ -27,6 +27,7 @@ func scan(const line: [u8]) -> [Token] {
         let c = line[i]
         if digit(c) {
             var n = 0i64
+            // Past the limit, keep scanning digits.
             while i < len(line) && digit(line[i]) {
                 if n <= LIMIT { n = 10 * n + (line[i] - '0') }
                 i += 1
@@ -45,6 +46,7 @@ func scan(const line: [u8]) -> [Token] {
             i += 1
         }
     }
+    // Give a missing operand a byte position too.
     tape.push(Token(i, Kind.End))
     return tape
 }

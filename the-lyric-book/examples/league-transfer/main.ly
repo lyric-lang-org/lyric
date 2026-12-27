@@ -27,6 +27,7 @@ func main() {
     first.name[0] = 'P'
     println(f"{a.name} and {b.name}")
 
+    // Detach without destroying so we can rejoin at the tail.
     east.players.remove(a)
     assert(a.home.parent == null)
     assert(east.players.first == b)
