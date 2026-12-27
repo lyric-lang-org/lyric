@@ -80,7 +80,9 @@ reusable descriptor, file, and directory wrappers into library sources in packag
 `std.io`. Keep native result records and raw handles private. Expose the resource
 classes, factories, result variants, and fields callers actually need. In
 particular, a public `WriteProgress` whose fields remain private is not usable
-across the package boundary.
+across the package boundary. Expose `ReadProgress` with public `received: u64`
+and `status: Status` too. A caller of `File.read_exact` needs both to tell
+how much of the buffer was filled and why the operation stopped.
 
 Use `stdlib/io-files.ly`, `stdlib/io-write.ly`, and
 `stdlib/io-directories.ly` for the promoted declarations, with adapters under
@@ -400,6 +402,7 @@ node tools/peg/test.mjs graders/ch22/syntax.json
 for test in stdlib_io syntax library_boundary formatted_file; do
     python3 "graders/ch22/$test.py" "$COMPILER"
 done
+python3 -B graders/ch20/read_exact.py "$PWD" "$COMPILER"
 python3 graders/ch22/semantics.py --chapter=23 "$COMPILER"
 for layout in '--aos' '--soa' '--aos --debug' '--soa --debug'; do
     python3 graders/ch22/integer_digits.py "$COMPILER" $layout

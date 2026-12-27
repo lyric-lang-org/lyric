@@ -368,6 +368,28 @@ counted receiver call can introduce cleanup involving the finalizing object and
 violates the existing finalizer rules. No fallible constructor or exception
 unwinding mechanism is required.
 
+A short read is not EOF. Suppose a five-byte record arrives two bytes at a
+time. `File.read_exact(var bytes: [u8])` must ask for five, three, then one
+byte. Reading into the beginning again destroys the prefix. Asking for two
+on the last attempt consumes the next record. Neither mistake is apparent
+from the count alone.
+
+Return `ReadProgress { received: u64, status: Status }`. Check for a closed
+owner first, even for an empty buffer. In Lyric, start `received` at zero.
+While bytes remain, lend the original writable buffer and the count to
+`lyric_file_read`. Ordinary `read` uses offset zero for its single attempt.
+In C, check the offset against the length before subtracting, and check size
+limits before narrowing. Advance the destination pointer, not the file by
+seeking. Use a valid dummy address for a zero-length call. Keep the native
+declaration and test adapters in step.
+
+A positive count advances the prefix. Reject a count larger than the space
+left as Internal. Zero before completion means DataLoss; preserve the mapped
+status of a native error instead. Return the count already received on either
+failure. Leave the suffix alone. Success means the existing buffer is full;
+do not probe for EOF. An open empty request succeeds without a read. Check
+the status before using the record: partial bytes may already need wiping.
+
 `WriteProgress { written, status }` preserves the successful prefix on every exit
 from `write_all`. Loop in Lyric, borrowing the whole buffer and giving a checked
 internal offset to the adapter. Stop on the first error. A zero count while bytes
@@ -462,7 +484,7 @@ answers. Do not edit their expected results to accommodate your implementation.
    intervening invalidation; neither test replaces the other.
 5. **Build the resource examples.** Implement one-attempt descriptor writes,
    counted owned files, exclusive creation, reads, explicit close, and
-   progress-preserving `write_all`. Keep retries and accumulated progress in
+   progress-preserving `read_exact` and `write_all`. Keep retries and accumulated progress in
    Lyric. Make finalization best-effort and avoid passing the finalizing object
    through ordinary counted receiver cleanup.
 6. **Enumerate and traverse.** Implement a counted directory owner, copied byte

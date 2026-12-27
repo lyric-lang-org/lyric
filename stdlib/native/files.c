@@ -57,13 +57,16 @@ ly_native_std_2eio__NativeOpen lyric_file_open(const uint8_t *path, uint64_t len
     return result;
 }
 
-ly_native_std_2eio__NativeRead lyric_file_read(int32_t fd, uint8_t *bytes, uint64_t length) {
+ly_native_std_2eio__NativeRead lyric_file_read(int32_t fd, uint8_t *bytes,
+                                               uint64_t length, uint64_t offset) {
     ly_native_std_2eio__NativeRead result = {0, 1};
-    if (length > SSIZE_MAX) {
+    if (offset > length || length > SIZE_MAX || length - offset > SSIZE_MAX) {
         return result;
     }
     uint8_t empty;
-    ssize_t n = read(fd, length ? bytes : &empty, (size_t)length);
+    // Empty arrays may have null backing; avoid even null + 0.
+    uint8_t *start = length == offset ? &empty : bytes + offset;
+    ssize_t n = read(fd, start, (size_t)(length - offset));
     if (n < 0) {
         result.item1 = category(errno);
         return result;

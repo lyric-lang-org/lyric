@@ -76,11 +76,12 @@ ly_native_main__NativeOpen lyric_file_open(const uint8_t *p, uint64_t n, int32_t
     ly_native_main__NativeOpen result = {-1, 1};
     return result;
 }
-ly_native_main__NativeRead lyric_file_read(int32_t d, uint8_t *p, uint64_t n)
+ly_native_main__NativeRead lyric_file_read(int32_t d, uint8_t *p, uint64_t n, uint64_t offset)
 {
     (void)d;
     (void)p;
     (void)n;
+    (void)offset;
     ly_native_main__NativeRead result = {0, 1};
     return result;
 }

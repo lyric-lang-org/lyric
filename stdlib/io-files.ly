@@ -14,7 +14,7 @@ struct NativeWrite {
     error: i32
 }
 extern "C" func lyric_file_open(path: [u8], create: i32) -> NativeOpen
-extern "C" func lyric_file_read(fd: i32, bytes: ref [u8]) -> NativeRead
+extern "C" func lyric_file_read(fd: i32, bytes: ref [u8], offset: u64) -> NativeRead
 extern "C" func lyric_file_write(fd: i32, bytes: [u8], offset: u64) -> NativeWrite
 extern "C" func lyric_file_close(fd: i32) -> i32
 
@@ -41,6 +41,12 @@ func file_error(reason: i32) -> Status {
         return Status.error(StatusCode.FailedPrecondition, "File or pipe closed")
     }
     return Status.error(StatusCode.Unknown, "File operation failed")
+}
+
+// On failure only the first received bytes have been filled.
+pub struct ReadProgress {
+    pub received: u64
+    pub status: Status
 }
 
 // A failure doesn't undo a prefix already accepted by the destination.
@@ -89,11 +95,35 @@ pub value class File {
         if self.descriptor < 0 {
             return file_error(7)
         }
-        let step = lyric_file_read(self.descriptor, ref bytes)
+        let step = lyric_file_read(self.descriptor, ref bytes, 0u64)
         if step.error != 0 {
             return file_error(step.error)
         }
         return Result<u64>.Ok(step.count)
+    }
+
+    // Fill the existing buffer. The offset advances in memory, not by seeking.
+    pub ffi func read_exact(self, var bytes: [u8]) -> ReadProgress {
+        if self.descriptor < 0 {
+            return ReadProgress { received: 0u64, status: file_error(7) }
+        }
+        var filled = 0u64
+        while filled < len(bytes) {
+            let step = lyric_file_read(self.descriptor, ref bytes, filled)
+            if step.error != 0 {
+                return ReadProgress { received: filled, status: file_error(step.error) }
+            }
+            if step.count == 0 {
+                let early = Status.error(StatusCode.DataLoss, "Unexpected end of file")
+                return ReadProgress { received: filled, status: early }
+            }
+            if step.count > len(bytes) - filled {
+                let invalid = Status.error(StatusCode.Internal, "Impossible read count")
+                return ReadProgress { received: filled, status: invalid }
+            }
+            filled += step.count
+        }
+        return ReadProgress { received: filled, status: Status.ok() }
     }
 
     pub ffi func write_once(self, const bytes: [u8]) -> Result<u64> {

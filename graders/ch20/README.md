@@ -393,6 +393,23 @@ zero-length writes, read-only InvalidArgument, and closed-owner FailedPreconditi
 The newly created file is populated before Python verifies it. This does not test
 short writes, EINTR, or disk exhaustion for the owned-file wrapper.
 
+### Retained exact-read check
+
+From the repository root with Python 3, POSIX, cc and a compiler with the
+candidate standard library deployed beside it:
+
+```sh
+python3 -B graders/ch20/read_exact.py "$PWD" "$compiler"
+```
+
+`read-exact` links the candidate's `stdlib/native/files.c` with a two-byte
+limit on the underlying read. Across AoS and SoA with and without debug,
+require exit zero, empty stderr and exact stdout bytes as listed in the
+fixture. A five-byte read preserves the sixth byte. EOF and injected EAGAIN
+after `ab` leave `ab...` but report DataLoss and Unavailable respectively.
+Also check immediate EOF and empty requests before and after close. This
+injects an error; it does not establish when a real device would block.
+
 ### Retained write-all checks
 
 Run from the repository root with POSIX, cc, Python 3, and an already-built

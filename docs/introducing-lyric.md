@@ -1210,13 +1210,16 @@ let count = file.read(buffer)?
 | --- | --- | --- |
 | Open read-only | `std.io.open_file(const path: [u8]) -> Result<File>` | |
 | Create write-only | `std.io.create_file(const path: [u8]) -> Result<File>` | Never truncates existing |
-| Read | `file.read(var bytes: [u8]) -> Result<u64>` | Fills buffer, returns count |
+| Read | `file.read(var bytes: [u8]) -> Result<u64>` | One attempt, may be short; zero at EOF for nonempty input |
+| Read exactly | `file.read_exact(var bytes: [u8]) -> ReadProgress` | Fill existing buffer; early EOF is DataLoss |
 | Write once | `file.write_once(const bytes: [u8]) -> Result<u64>` | One attempt, may be short |
 | Write all | `file.write_all(const bytes: [u8]) -> WriteProgress` | Loops until done or error |
 | Close | `file.close() -> Status` | Explicit close reports errors |
 
 `File` is a `value class` — copies share the descriptor. Finalization closes as
 a best-effort fallback; explicit `close()` lets you detect errors.
+Check `ReadProgress.status` before using the record. `received: u64` counts
+bytes filled even on failure; the rest of the buffer is unchanged.
 `WriteProgress` has fields `written: u64` and `status: Status`.
 
 ### Low-Level Write — `std.io`
