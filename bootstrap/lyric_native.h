@@ -29,7 +29,7 @@ extern int32_t directory_error(ly_native_std_2eio__NativeDirectory *);
 extern ly_native_std_2eio__NativeDirectory * directory_open(const uint8_t *, uint64_t);
 extern int32_t lyric_file_close(int32_t);
 extern ly_native_std_2eio__NativeWrite lyric_file_write(int32_t, const uint8_t *, uint64_t, uint64_t);
-extern ly_native_std_2eio__NativeRead lyric_file_read(int32_t, uint8_t *, uint64_t);
+extern ly_native_std_2eio__NativeRead lyric_file_read(int32_t, uint8_t *, uint64_t, uint64_t);
 extern ly_native_std_2eio__NativeOpen lyric_file_open(const uint8_t *, uint64_t, int32_t);
 extern int64_t descriptor_write(int32_t, const uint8_t *, uint64_t);
 extern int32_t host_status(int32_t);
