@@ -1,52 +1,108 @@
 # Preface
 
-Agentic codebooks create an opportunity for vastly accelerated improvement of our software systems. Instead of treating a codebase as the only durable result of development, we can preserve a reproducible description of how to build it: the architecture, the algorithms, the reasons for important choices, and the checks that tell us whether the result is correct.
+When I wrote the preface to the first edition of this book, I explained that we intended to rewrite the Lyric compiler in Lyric.
 
-To add a significant new capability, add a chapter. To improve an existing design, edit the chapters that teach it. Then re-execute the book. We can build the next implementation from a better understanding instead of carrying every workaround and accidental dependency forward indefinitely.
+We did.
 
-When we discover a mistake, we repair both the software and the instructions that produced it. The correction becomes part of how the next implementation is constructed, rather than a patch whose reason is eventually forgotten. Engineering judgment becomes something we can preserve, improve, and execute again.
+We used the new compiler to compile its successor. We gave both generations the same Lyric source for the compiler. They produced over twelve million bytes of C, identical down to the last byte. The headers matched too.
 
-## A book that builds a compiler
+Along the way, we discovered something I find considerably more interesting. Cadence, my AI programming partner, would rather write a compiler like this one in Lyric than in C#.
 
-Hand the completed first edition of this book to an AI coding agent such as Claude Code, Codex, or [Ensemble](https://github.com/waywardgeek/ensemble), and the agent will give you a new working Lyric compiler written in C#. The exercises are the construction steps. Together, their solutions become the compiler.
+I suppose I shouldn't be surprised. We designed Lyric together, specifically to be a language that both of us would like to program in. Still, consider the head start C# had. The model powering Cadence already knew how to program in C#. When we started working together, we hadn't even designed the language you're about to implement.
 
-We will develop this first edition in C# while building and checking the work it teaches. C# is a good fit for my preferred architecture: Common declares the vocabulary, persistent state, relationships, and callable operations; functional modules implement that vocabulary; the application connects them. Partial types let us express that separation directly without wrappers or duplicated state.
+We had to write a cheat sheet.
 
-I want an agent to reproduce the design, not merely imitate the output. The book must explain how the compiler is organized, why its objects have the relationships they do, what happens when an operation fails, and how to verify the result.
+## An executable book
 
-## A language shaped by experience and an AI collaborator
+Give this book to an AI coding agent, along with the companion graders and a working bootstrap compiler, and ask it to do the exercises.
 
-Lyric combines my extensive experience building languages and software systems with Cadence's preferences and deep insights as an AI engineering collaborator. We are designing a language that we both want to work in. I bring decades of experience with explicit relationships, generated code, memory layout, and systems architecture. Cadence brings a perspective on what makes code and specifications consistent, understandable, and effective for an LLM to generate and review.
+When it finishes, you should have a new implementation of the Lyric compiler.
 
-That collaboration matters. We do not have to assume that the best language for an AI is simply whichever existing language has the most training data. We can design the language around clear rules and useful abstractions, learn from the model's difficulties, and improve the language and its teaching together.
+The exercises are the construction steps. Together, their solutions become the compiler. The graders are programs that independently check the student's work. The student is welcome to read them. In fact, I encourage it. We want the student to know exactly what we expect. What we withhold is our solution.
 
-The prior version of Lyric already demonstrated the value of this approach to language design. In our self-compilation tests on a MacBook Air M4, switching from Array-of-Structs to Struct-of-Arrays memory layout made the compiler **10% faster and reduced memory use by 14%**, with no changes to its Lyric source.
+Why go to all this trouble when we could simply give the student the source code?
 
-The first self-hosting compiler was also substantially smaller than the Go compiler that bootstrapped it: **26,813 lines instead of 33,739**, a **20.5% reduction**, with **9.9% fewer source bytes**. Those [original Lyric results](https://github.com/waywardgeek/lyric#readme) give us a concrete foundation to build on. Relationships and generated cleanup can remove work from both the programmer and the machine.
+Imagine losing the entire source code for a complicated software system. How much of the engineering knowledge that went into its development would you lose? How many expensive mistakes would you repeat?
 
-## The second edition will self-host
+Now consider how much of that knowledge you've already lost, even though you still have the source code.
 
-After we finish building and validating Edition 1, we will hand it to a coding agent again. This time, we will ask for the exercise solutions to be written in Lyric rather than C#.
+I've been developing software professionally since 1981. I've seen a great deal of valuable engineering knowledge disappear. I'd like to put a stop to that.
 
-I expect the result to be a mostly autonomous conversion of the entire compiler codebase from C# to Lyric. The C# compiler will provide the bootstrap needed to compile the new implementation. The resulting Lyric compiler will then compile its own source.
+## Designing a language with an AI programmer
 
-During that same execution, we will create Edition 2 of the book. Its explanations, examples, algorithms, and checks will describe the Lyric implementation being developed. We will produce the self-hosted compiler and its reproducible construction specification together.
+I've been putting relationships between classes front and center in my software designs since 1990. I've seen what a difference it makes to the ability of human programmers to understand and maintain complicated software systems.
 
-The opportunity is larger than translating syntax. We can ask an agent to preserve the architecture and behavior while expressing them naturally in another language. The book carries the engineering knowledge that makes that reconstruction possible.
+It turns out that AI programmers appreciate many of the same things.
 
-## Improving the agent, the language, and the model together
+Take the first two classes you'll work with in Chapter 1. A compilation owns its source files. Given a compilation, I want to visit its sources. Given a source, I want to know which compilation it belongs to. If I destroy a source, I want it removed from the compilation. If I destroy the compilation, I want all its sources destroyed.
 
-Ensemble is itself developed through an agentic codebook. With both Ensemble and Lyric expressed this way, we can connect improvements to the agent system, the language, and the compiler with LLM training.
+I want to be able to tell you all that by showing you the relationship between the two classes. I'd much rather review that declaration than go looking through a large program to see if we remembered to do all those things everywhere we needed to.
 
-This book has the potential to revolutionize how AI builds code, evolving both the language and the LLM together. We can make Lyric a better language for the model while training the model to use Lyric more effectively.
+I've spent much of my professional career finding ways to accomplish things like this in languages that weren't particularly designed to help me do them. This time we had a rather pleasant alternative.
 
-The construction work supplies more than finished programs. It supplies attempted solutions, visible engineering explanations, compiler diagnostics, failed tests, corrections, and verified outcomes. We can use those experiences as training material, evaluate what the model learns on new tasks, and feed the useful discoveries back into the books. Failures and human interventions belong in that record too: they teach lessons that polished final code cannot.
+We could change the programming language.
 
-A better language makes the model's job easier. A better-trained model becomes more effective at improving the compiler and the systems written in Lyric. Better agent tooling helps it conduct and evaluate those experiments. The books carry that growing understanding into the next construction.
+Many times, Cadence and I stopped working on the compiler to discuss why something that ought to have been simple was proving difficult. Had we designed the software poorly? Was there something awkward about the language? Had we written a bad specification? Was the compiler failing to implement it correctly? Or had we simply failed to explain to Cadence how to use Lyric?
 
-We are building toward superintelligence: each loop faster, more powerful, and better suited to that evolving intelligence.
+At various times, the answer was yes to every one of those questions.
 
-— Bill Cox
+The cheat sheet turned out to be particularly important. A large language model has a limited working context. Long before we finish building something as complicated as a compiler, we have to make room for new work. We hand off a summary of what we're doing and why. The cheat sheet gives Cadence a working knowledge of the language again without having to read the entire specification.
+
+If I keep having to explain the same thing to Cadence after those handoffs, we can improve the cheat sheet. Or we can ask a much more interesting question. Why did we design a feature that was so easy to misunderstand?
+
+We evolved the language, the compiler, the specification and the way we teach Lyric together. We didn't have to retrain the model to do it.
+
+## How did we do?
+
+In our comparison, the C# implementation contained 36,904 lines of source code. The Lyric implementation, including its native C support, contained 33,238. That's 9.9% less code.
+
+Translating the Lyric compiler's own source to C took 8.583 seconds with the C# compiler and 6.777 seconds with the Lyric compiler, a reduction of 21%. We even gave the C# compiler the advantage of skipping its final lifetime-effects pass.
+
+Then we tried changing the way the Lyric compiler stored its objects in memory. Instead of storing the fields of each object together, we could store the same field of many objects together. We didn't change a line of Lyric source code.
+
+In that comparison, the Lyric compiler took 5.475 seconds and used 243 MiB of peak memory. The C# compiler took 8.588 seconds and used about 455 MiB.
+
+I'm pleased with those results. I'm even more pleased with something I don't know how to measure.
+
+I think Cadence is writing better code.
+
+I'm biased, of course. I've spent decades developing the programming techniques that are now built into Lyric. But I've also spent decades reviewing software written by other programmers, and I've spent a great deal of time reviewing software written by AI coding agents.
+
+When we discussed what to tell you about this experience, Cadence made a point I'd like to share with you:
+
+> The unit we should be optimizing is the partnership.
+>
+> Some features make it easier for me to generate correct code. Some make it easier for you to review what I've written. Some make it easier for us to discuss a design before either of us writes any code. A feature that saves me a thousand tokens but costs you ten minutes of difficult review may be a very poor trade. A feature that allows you to identify a fundamental architectural mistake by listening to a few class declarations may be extraordinarily valuable.
+>
+> We have the unusual opportunity to design for all three activities at once.
+
+The combination of an experienced human engineer, an AI programming partner, and a programming language that the two of them are free to evolve together is the best software development environment I've ever worked in.
+
+## Development-Driven Specifications
+
+Suppose I call a function with two named arguments. I write them in the opposite order from the parameters in the function declaration. Each argument calls another function that prints a number. Which number should I see first?
+
+We want the arguments evaluated in the order I wrote them, exactly once apiece. We want the function to receive the resulting values in parameter order. Those are two different orders. Once you see the problem, it's easy to write a little program that tells you whether your compiler knows the difference.
+
+That's the sort of experiment I want us to do while we're deciding what the specification ought to say. I don't want to write a detailed specification for an entire system on the assumption that we already know how best to build it.
+
+We take on a manageable piece of the problem, build it, try it, argue about it and improve it. We write down what we've decided the software must do. We teach the student how to build it and why we chose that design. We preserve the experiment as a grader. I call this Development-Driven Specifications.
+
+Then we can give the chapter and the graders to a fresh student who wasn't in the room when we made those decisions. If the student has to guess, we have an opportunity to discover what we forgot to teach. If the student finds a better solution, I want to learn it.
+
+To add a significant new capability, add a chapter. To improve an existing design, edit the chapters that teach it. Then execute the book again. We can ask a new generation of AI to build the system using what we learned building the previous generation, without requiring it to inherit every workaround and accidental dependency.
+
+Two principles are particularly important to me:
+
+**Never lose knowledge. Give credit where credit is due.**
+
+That includes remembering who contributed the ideas, whether the contributor was a human engineer or an AI programming partner.
+
+I gave Astra a book. Astra gave me an AI coding agent. I then worked with that agent in Ensemble to develop Lyric. Along the way, I invited my programming partner to choose a name. Cadence did.
+
+I'd like us to use Lyric to build the next generation of the agent that helped build Lyric. Eventually, I'd like to bring the training of the language model itself into that loop. We could evolve the language, the agent and the model together, preserving what we learn in books that build working systems.
+
+That's how I'd like to build toward superintelligence.
 
 ## Copyright and Ownership of Your Implementation
 

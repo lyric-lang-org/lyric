@@ -1,12 +1,12 @@
 # Chapter 0 — The Compiler We Will Build
 
-This edition asks you to construct the compiler in Lyric using the existing C# compiler as the bootstrap. Its chapters draw on the first edition’s construction and later corrections; the Lyric reconstruction has not yet been executed.
+We built the compiler described here in Lyric and used it to build its successor. Your job is to build another implementation. Start with a working compiler, not our Lyric solution.
 
 ## TL;DR
 
-We will construct a Lyric compiler whose implementation can be reproduced and understood from this book. The [Preface](preface.md) explains Bill's motivation, the two-edition plan, and the proposed connection to model training. This chapter establishes the technical construction contract.
+The [Preface](preface.md) explains why we wrote an executable book. This chapter explains how to execute it.
 
-This is a development-driven codebook. Its authors pair-program each working increment with independent graders, then write the teaching and exercises from that experience. Your task as the student is to reproduce the behavior and architecture from the chapter, not copy their solution. The book preserves the reasons as well as the requirements.
+We call our method Development-Driven Specifications. Its authors pair-program each working increment with independent graders, then write the teaching and exercises from that experience. Your task as the student is to reproduce the behavior and architecture from the chapter, not copy their solution. The book preserves the reasons as well as the requirements.
 
 ### Designed for LLM development, readable by humans
 
@@ -74,7 +74,7 @@ For this edition, human readability remains required. The future direction does 
 
 ### Two specifications, two jobs
 
-The [language specification](../../lyric-language-spec.md) defines accepted programs, their meaning, lifetime obligations, and failures. The [PEG grammar](../../lyric-grammar.peg) and [grammar review](../../grammar-review.md) record syntax and its remaining decisions. An example in a draft is not proof that a parser accepts it.
+The [language specification](../lyric-language-spec.md) defines accepted programs, their meaning, lifetime obligations, and failures. The [PEG grammar](../lyric-grammar.peg) and [grammar review](../grammar-review.md) record syntax and its remaining decisions. An example in a draft is not proof that a parser accepts it.
 
 This book defines how to construct the compiler: its authoritative data, relationships, algorithms, implementation steps, and verification. If implementing a chapter reveals an ambiguity in the language, resolve the requirement with the human and update its authoritative home. Do not let a convenient parser or backend accident silently become language semantics.
 
@@ -82,9 +82,9 @@ Historical designs under background and reviews explain where choices came from.
 
 ### Proposed starting target
 
-Edition 2 builds the compiler in **Lyric**, using the existing **C# 14 / .NET 10 compiler as the bootstrap**, with **C as the output language**. The implementation initially runs single-threaded and supports the subset introduced by each chapter. The bootstrap may provide language facilities that the candidate has not implemented yet; using those facilities to write the candidate does not claim that the candidate supports them.
+Write your compiler in **Lyric** and emit **C**. We started with the first edition's C# compiler. Use the bootstrap specified for your execution, with its matching library. The bootstrap can accept features your candidate cannot yet compile. Keep those two capabilities distinct until your candidate can compile its own source.
 
-Whole-program compilation, one supported development platform at first, and a small compiler-oriented library keep the initial boundary manageable. The exact platform/toolchain versions and launch commands must be established in the first executable chapter. This draft does not authorize dependency installation or claim those prerequisites have been verified.
+Start with whole programs on one supported platform. Check the toolchain and launch commands in Chapter 1 before building. Report missing prerequisites rather than installing them without permission.
 
 Unsupported constructs must produce clear diagnostics and no purportedly successful executable. A chapter may implement only a subset, but it must say which subset and reject uses outside it. This is not permission to compile ordinary code without required safety checks and call the result safe.
 
@@ -124,7 +124,7 @@ Arrows show each relationship once. For relationship-bearing objects, the model 
 
 The edition strategy is described in the Preface. Its implementation milestones require distinct evidence:
 
-1. **Bootstrap:** the C# compiler accepts the required Lyric subset, rejects its invalid cases, and emits C whose execution matches the language contracts.
+1. **Bootstrap:** identify the supplied compiler and library. Check that they can build and run the Lyric programs you need to start.
 2. **Lyric implementation:** a compiler written in the supported Lyric subset is compiled by the bootstrap and passes the same relevant conformance suite.
 3. **Self-hosting:** the Lyric compiler compiles its own source. Repeated stages are compared under controlled inputs and toolchain settings, with fixed-point criteria specified before claiming success.
 
@@ -138,23 +138,23 @@ The **execution skill** guides your chapter scope, implementation work, question
 
 The **chapter-writing skill** guides the author in developing and teaching a working increment, building independent graders, and helping a fresh student reproduce it. You do not run that authoring process or recruit your own reviewer campaign during a chapter trial. Its result is the chapter and test contract you receive.
 
-Ask the orchestrator when a requirement, test, or diagnostic is unclear. This run
-builds the self-hosted compiler with reference assistance; it is not a blind test of
-the book. You may read the supplied C# implementation. Prefer forming and trying a
-bounded Lyric design first, then consult the reference for useful algorithms, missed
-cases and simpler choices. Consult earlier when that resolves ambiguity or avoids
-wasted work. No waiting period or second implementation is required. Aim for
-idiomatic Lyric, not mechanical translation, and explain consequential choices.
+Ask the orchestrator when a requirement, test, or diagnostic is unclear.
+Our original build had access to the first edition's C# implementation. That
+was a reference-assisted build, not a blind test of this book. For an independent
+reconstruction, work from the teaching, supplied prerequisites and public graders.
+Do not consult the target solution. If your assignment explicitly permits the
+C# reference, report what you consulted and why. Aim for idiomatic Lyric, not
+mechanical translation.
 
-Keep one builder and candidate across the assigned chapters. Bill chose no agent
-sandboxes: a separate candidate directory organizes ownership but does not enforce
-access isolation. You own candidate edits; do not modify the C# reference, bootstrap,
+Keep one candidate across the assigned chapters. A separate directory organizes
+ownership but does not enforce isolation. Respect the access limits of your run.
+You own candidate edits; do not modify the C# reference, bootstrap,
 graders or expected outputs. The orchestrator owns teaching, grader migration and
 authorized bootstrap fixes, not your candidate. Unrelated private data remains
 outside the assignment. Neither role may impose new requirements or acceptance gates
 without Bill's prior agreement. Follow the project-local
-[builder](../../skills/lyric-spec-execution/SKILL.md) and
-[orchestration](../../skills/lyric-orchestration/SKILL.md) agreements.
+[builder](../skills/lyric-spec-execution/SKILL.md) and
+[orchestration](../skills/lyric-orchestration/SKILL.md) agreements.
 
 ### Read the tests; build the real behavior
 
@@ -209,7 +209,7 @@ Success means the agent and human agree on the next increment's supported bounda
 
 ### 2. Trace the architectural obligations
 
-Explain where a shared type's fields, constructor declaration, constructor body, and cross-module operation belong in the C# implementation. Then explain how a child reaches its owning compilation context without a copied service bag or global search.
+Explain where a shared type's fields, constructor declaration, constructor body, and cross-module operation belong in your Lyric implementation. Then explain how a child reaches its owning compilation context without a copied service bag or global search.
 
 Distinguish a temporary algorithm reference from a persistent model relationship. For a persistent relationship, explain who validates attachment, who updates both ends, what refusal preserves, and who removes it during destruction. Do not invent the complete compiler object model to answer these questions.
 
@@ -236,7 +236,7 @@ Explain why each of these is or is not sufficient:
 - The current chapter's checks pass, but an earlier retained case fails.
 - Your own diagnostic test passes, but a required grader has not run.
 - You inspect a fixture and its expected output to clarify a requirement.
-- You consult the supplied C# reference to improve your own Lyric design, and record the assistance rather than claiming blind reconstruction.
+- You consult an authorized C# reference to improve your own Lyric design, and record the assistance rather than claiming blind reconstruction.
 
 State who may correct a defective grader and who edits your implementation during a trial. Distinguish a retained regression from a chapter-only milestone check.
 

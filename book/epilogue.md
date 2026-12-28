@@ -1,6 +1,6 @@
 # Epilogue
 
-I like the way this book ends. We went to a great deal of trouble to get a
+I keep coming back to Chapter 37. We went to a great deal of trouble to get a
 computer to print three numbers in the right order.
 
 By then we had done something I find wonderful. We had written a compiler
